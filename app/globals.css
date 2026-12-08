@@ -1,6 +1,11 @@
 ﻿@import "tailwindcss";
 
-body {
-  background-color: #09090b;
-  color: #f4f4f5;
+@theme {
+  --font-sans: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-display), Impact, sans-serif;
+}
+
+h1, h2, h3, .font-display {
+  font-family: var(--font-display);
+  letter-spacing: 0.02em;
 }

@@ -231,7 +231,19 @@ export default function CampOverthrowApp() {
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
               {DISCIPLINES.map((item) => (
                 <button key={item.id} type="button" onClick={() => setSelectedDiscipline(item.name)} className={`text-left rounded-2xl overflow-hidden border ${selectedDiscipline === item.name ? 'border-amber-500 ring-2 ring-amber-500/40 bg-zinc-900' : 'border-zinc-800 bg-zinc-900/60'}`}>
-                  <img src={item.image} alt={item.name} className="h-32 w-full object-cover" />
+                  <div className="h-32 w-full relative overflow-hidden bg-gradient-to-br from-red-950 via-zinc-900 to-zinc-950 p-4 flex flex-col justify-between border-b border-zinc-800/80">
+  <div className="flex items-center justify-between">
+    <span className="text-[10px] font-extrabold uppercase tracking-widest px-2 py-0.5 rounded bg-red-600/25 text-red-400 border border-red-500/30">
+      Camp Overthrow
+    </span>
+    <span className="text-xs font-black text-amber-400/80 uppercase tracking-wider">
+      SJDM
+    </span>
+  </div>
+  <p className="font-display text-2xl font-bold uppercase text-white tracking-wide leading-none">
+    {item.name}
+  </p>
+</div>
                   <div className="p-3.5">
                     <p className="font-bold text-white text-sm">{item.name}</p>
                     <p className="text-xs text-zinc-400 mt-0.5">{item.subtitle}</p>
@@ -392,4 +404,5 @@ export default function CampOverthrowApp() {
     </div>
   );
 }
+
 
