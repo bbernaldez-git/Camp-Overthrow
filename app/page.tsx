@@ -23,29 +23,25 @@ const DISCIPLINES = [
     id: 'muay-thai',
     name: 'Kalasag Muay Thai',
     subtitle: 'All Levels • Kru Archie Brioso',
-    image: '/images/630991942_1429103639227464_1766826390313484793_n.jpg',
-    badge: 'STRIKING',
+    image: '/images/muay-thai.jpg',
   },
   {
     id: 'bjj-gi',
     name: 'Kamphuis-Fabricio BJJ (Gi)',
     subtitle: 'Fundamentals & Competition • Kru Archie Brioso',
-    image: '/images/631973290_1429103725894122_60275395828417900_n.jpg',
-    badge: 'KIMONO BJJ',
+    image: '/images/bjj-gi.jpg',
   },
   {
     id: 'bjj-nogi',
     name: 'BJJ No-Gi & Submission Grappling',
     subtitle: 'Takedowns & Mat Control',
-    image: '/images/842529804_1652866466851179_7692749618894808319_n.jpg',
-    badge: 'NO-GI',
+    image: '/images/bjj-nogi.jpg',
   },
   {
     id: 'mma-camp',
     name: 'MMA & Fight Camp Prep',
     subtitle: 'Striking, Clinch & Sparring',
-    image: '/images/630991942_1429103639227464_1766826390313484793_n.jpg',
-    badge: 'FIGHT CAMP',
+    image: '/images/mma-camp.jpg',
   },
 ];
 
@@ -415,6 +411,7 @@ export default function CampOverthrowApp() {
     </div>
   );
 }
+
 
 
 
