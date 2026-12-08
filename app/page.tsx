@@ -227,21 +227,201 @@ export default function CampOverthrowApp() {
       </header>
 
       <main className="max-w-6xl mx-auto px-4 py-6">
-        {activeTab === 'member' && (
+                {activeTab === 'member' && (
           <div className="space-y-8">
             <div className="rounded-2xl border border-zinc-800 bg-zinc-900 p-6 md:p-8">
-              <span className="inline-block bg-red-600/20 border border-red-500/40 text-red-400 text-xs font-bold px-3 py-1 rounded-full">3rd Flr, Bello Bldg, Brgy. Francisco Homes, Narra, SJDM, Bulacan</span>
-              <h2 className="text-3xl font-black text-white mt-2">Reserve Your Mat Spot Online</h2>
-              <p className="text-sm text-zinc-300 mt-1">Led by Kru Archie Brioso. Book your session, upload your GCash receipt, and scan your QR Mat Pass at the door.</p>
+              <span className="inline-block bg-red-600/20 border border-red-500/40 text-red-400 text-xs font-bold px-3 py-1 rounded-full">
+                3rd Flr, Bello Bldg, Brgy. Francisco Homes, Narra, SJDM, Bulacan
+              </span>
+              <h2 className="text-3xl font-bold text-white mt-2 uppercase">
+                Reserve Your Mat Spot Online
+              </h2>
+              <p className="text-sm text-zinc-300 mt-1">
+                Led by Kru Archie Brioso. Book your session, upload your GCash receipt, and scan your QR Mat Pass at the door.
+              </p>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
               {DISCIPLINES.map((item) => (
-                <button key={item.id} type="button" onClick={() => setSelectedDiscipline(item.name)} className={`text-left rounded-2xl overflow-hidden border ${selectedDiscipline === item.name ? 'border-amber-500 ring-2 ring-amber-500/40 bg-zinc-900' : 'border-zinc-800 bg-zinc-900/60'}`}>
-                  <img src={item.image} alt={item.name} className="h-36 w-full object-cover object-center" />
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => setSelectedDiscipline(item.name)}
+                  className={`text-left rounded-2xl overflow-hidden border transition ${
+                    selectedDiscipline === item.name
+                      ? 'border-amber-500 ring-2 ring-amber-500/40 bg-zinc-900'
+                      : 'border-zinc-800 bg-zinc-900/60 hover:border-zinc-700'
+                  }`}
+                >
+                  <img
+                    src={item.image}
+                    alt={item.name}
+                    className="h-40 w-full object-cover object-center"
+                  />
+                  <div className="p-3.5">
+                    <p className="font-bold text-white text-sm">{item.name}</p>
+                    <p className="text-xs text-zinc-400 mt-0.5">{item.subtitle}</p>
+                  </div>
+                </button>
+              ))}
+            </div>
+
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+              <form
+                onSubmit={handleBookingSubmit}
+                className="lg:col-span-7 bg-zinc-900 border border-zinc-800 rounded-2xl p-6 space-y-5"
+              >
+                <div className="flex items-center justify-between">
+                  <h3 className="text-lg font-bold text-white uppercase">
+                    Schedule &amp; GCash Checkout
+                  </h3>
+                  <span className="text-xs font-bold text-emerald-400">
+                    {slotCapacityInfo.remaining} spots left
+                  </span>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <input
+                    type="date"
+                    required
+                    value={date}
+                    onChange={(e) => setDate(e.target.value)}
+                    className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2.5 text-sm text-white"
+                  />
+                  <select
+                    value={timeSlot}
+                    onChange={(e) => setTimeSlot(e.target.value)}
+                    className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2.5 text-sm text-white"
+                  >
+                    {TIME_SLOTS.map((slot) => (
+                      <option key={slot} value={slot}>
+                        {slot}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                {slotCapacityInfo.isFull && (
+                  <div className="bg-red-500/15 border border-red-500/40 rounded-xl p-3 flex items-center gap-2 text-xs text-red-300 font-semibold">
+                    <AlertTriangle className="w-4 h-4 shrink-0" /> Session is full. Please choose another time slot.
+                  </div>
+                )}
+
+                <div className="grid grid-cols-3 gap-2.5">
+                  {PACKAGES.map((pkg) => (
+                    <button
+                      type="button"
+                      key={pkg.id}
+                      onClick={() => setSelectedPackage(pkg)}
+                      className={`p-3 rounded-xl border text-left ${
+                        selectedPackage.id === pkg.id
+                          ? 'border-red-500 bg-red-600/10'
+                          : 'border-zinc-800 bg-zinc-950'
+                      }`}
+                    >
+                      <p className="text-xs font-bold text-white">{pkg.name}</p>
+                      <p className="text-sm font-black text-amber-400 mt-1">₱{pkg.price}</p>
+                    </button>
+                  ))}
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <input
+                    type="text"
+                    required
+                    placeholder="Full Name"
+                    value={fullName}
+                    onChange={(e) => setFullName(e.target.value)}
+                    className="bg-zinc-950 border border-zinc-800 rounded-xl px-3.5 py-2.5 text-sm text-white"
+                  />
+                  <input
+                    type="tel"
+                    required
+                    placeholder="Mobile Number (09XX...)"
+                    value={phone}
+                    onChange={(e) => setPhone(e.target.value)}
+                    className="bg-zinc-950 border border-zinc-800 rounded-xl px-3.5 py-2.5 text-sm text-white"
+                  />
+                </div>
+
+                <div className="bg-sky-950/40 border border-sky-500/40 rounded-xl p-4 space-y-3">
+                  <div className="flex items-center justify-between text-xs font-extrabold text-sky-400">
+                    <span>GCASH EXPRESS SEND • ARCHIE B. (+63 915 272 1900)</span>
+                    <button
+                      type="button"
+                      onClick={() => navigator.clipboard.writeText('09152721900')}
+                      className="bg-sky-600 text-white px-2.5 py-1 rounded-lg flex items-center gap-1"
+                    >
+                      <Copy className="w-3 h-3" /> Copy
+                    </button>
+                  </div>
+                  <input
+                    type="text"
+                    required
+                    placeholder="Enter GCash 13-Digit Reference Number"
+                    value={gcashRef}
+                    onChange={(e) => setGcashRef(e.target.value)}
+                    className="w-full bg-zinc-950 border border-zinc-700 rounded-xl px-3.5 py-2.5 text-sm text-white font-mono"
+                  />
+                  <label className="flex flex-col items-center justify-center border-2 border-dashed border-zinc-700 rounded-xl p-4 cursor-pointer bg-zinc-950/60">
+                    <Upload className="w-5 h-5 text-sky-400 mb-1" />
+                    <span className="text-xs font-semibold text-zinc-300">
+                      {uploading
+                        ? 'Uploading...'
+                        : receiptUrl
+                        ? '✓ GCash Receipt Uploaded'
+                        : 'Tap to Upload GCash Receipt Screenshot'}
+                    </span>
+                    <input type="file" accept="image/*" onChange={handleReceiptUpload} className="hidden" />
+                  </label>
+                  {receiptUrl && (
+                    <img
+                      src={receiptUrl}
+                      alt="GCash Receipt Preview"
+                      className="h-24 mx-auto rounded-lg border border-sky-500/40 object-contain"
+                    />
+                  )}
+                </div>
+
+                <button
+                  type="submit"
+                  disabled={submitting || uploading || slotCapacityInfo.isFull}
+                  className="w-full py-3.5 rounded-xl bg-gradient-to-r from-red-600 to-amber-500 text-white font-black uppercase text-sm"
+                >
+                  {submitting ? 'Generating Mat Pass...' : 'Submit & Get QR Mat Pass'}
+                </button>
+              </form>
+
+              <div className="lg:col-span-5">
+                {issuedPass ? (
+                  <div className="bg-zinc-900 border-2 border-amber-500 rounded-2xl p-6 text-center space-y-4">
+                    <span className="inline-flex items-center gap-1.5 bg-emerald-500/20 text-emerald-400 text-xs font-extrabold px-3 py-1 rounded-full">
+                      <CheckCircle2 className="w-4 h-4" /> MAT PASS CONFIRMED
+                    </span>
+                    <h4 className="text-xl font-black text-white">{issuedPass.fullName}</h4>
+                    <p className="text-xs text-amber-400 font-bold uppercase">{issuedPass.discipline}</p>
+                    <div className="bg-white p-4 rounded-2xl inline-block mx-auto">
+                      <QRCodeSVG value={issuedPass.passId} size={190} />
+                    </div>
+                    <p className="font-mono text-sm font-bold text-zinc-200">{issuedPass.passId}</p>
+                    <p className="text-xs text-zinc-400">
+                      {issuedPass.date} • {issuedPass.timeSlot} ({issuedPass.packageType})
+                    </p>
+                  </div>
+                ) : (
+                  <div className="bg-zinc-900/60 border border-zinc-800 rounded-2xl p-6 h-full flex flex-col items-center justify-center text-center text-zinc-400">
+                    <QrCode className="w-12 h-12 text-zinc-600 mb-3" />
+                    <p className="font-bold text-white text-sm">Digital Mat Pass Preview</p>
+                    <p className="text-xs max-w-xs mt-1">
+                      Complete your booking to receive your scannable QR pass.
+                    </p>
+                  </div>
+                )}
+              </div>
+            </div>
           </div>
         )}
-        {activeTab === 'staff' && (
+{activeTab === 'staff' && (
           <div className="space-y-6">
             {unlockedRole === 'none' ? (
               <div className="max-w-sm mx-auto bg-zinc-900 border border-zinc-800 rounded-2xl p-6 text-center space-y-4">
@@ -320,6 +500,7 @@ export default function CampOverthrowApp() {
     </div>
   );
 }
+
 
 
 
