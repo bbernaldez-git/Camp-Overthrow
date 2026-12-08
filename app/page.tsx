@@ -23,25 +23,29 @@ const DISCIPLINES = [
     id: 'muay-thai',
     name: 'Kalasag Muay Thai',
     subtitle: 'All Levels • Kru Archie Brioso',
-    image: 'https://unsplash.com',
+    image: '/images/630991942_1429103639227464_1766826390313484793_n.jpg',
+    badge: 'STRIKING',
   },
   {
     id: 'bjj-gi',
     name: 'Kamphuis-Fabricio BJJ (Gi)',
     subtitle: 'Fundamentals & Competition • Kru Archie Brioso',
-    image: 'https://unsplash.com',
+    image: '/images/631973290_1429103725894122_60275395828417900_n.jpg',
+    badge: 'KIMONO BJJ',
   },
   {
     id: 'bjj-nogi',
     name: 'BJJ No-Gi & Submission Grappling',
     subtitle: 'Takedowns & Mat Control',
-    image: 'https://unsplash.com',
+    image: '/images/842529804_1652866466851179_7692749618894808319_n.jpg',
+    badge: 'NO-GI',
   },
   {
     id: 'mma-camp',
     name: 'MMA & Fight Camp Prep',
     subtitle: 'Striking, Clinch & Sparring',
-    image: 'https://unsplash.com',
+    image: '/images/630991942_1429103639227464_1766826390313484793_n.jpg',
+    badge: 'FIGHT CAMP',
   },
 ];
 
@@ -128,15 +132,22 @@ export default function CampOverthrowApp() {
       formData.append('file', file);
       formData.append('upload_preset', process.env.NEXT_PUBLIC_CLOUDINARY_UPLOAD_PRESET!);
 
+      const cloudName = process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME;
+      const preset = process.env.NEXT_PUBLIC_CLOUDINARY_UPLOAD_PRESET;
+      if (!cloudName || !preset) {
+        alert('Missing Cloudinary env vars in Vercel: NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME or NEXT_PUBLIC_CLOUDINARY_UPLOAD_PRESET');
+        setUploading(false);
+        return;
+      }
       const res = await fetch(
-        `https://cloudinary.com{process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME}/image/upload`,
+        `https://cloudinary.com{cloudName}/image/upload`,
         { method: 'POST', body: formData }
       );
       const data = await res.json();
       if (data.secure_url) {
         setReceiptUrl(data.secure_url);
       } else {
-        alert('Upload failed. Verify your Cloudinary unsigned upload preset.');
+        alert('Cloudinary Error: ' + (data.error?.message || 'Check Unsigned Upload Preset'));
       }
     } catch {
       alert('Network error uploading receipt.');
@@ -404,5 +415,6 @@ export default function CampOverthrowApp() {
     </div>
   );
 }
+
 
 
