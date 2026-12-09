@@ -137,11 +137,7 @@ export default function CampOverthrowApp() {
           <div className="px-3 py-1.5 rounded-full border border-emerald-500/40 bg-emerald-500/15 text-emerald-300 text-xs font-bold">
             Mat Availability: {slotCapacityInfo.filled}/{slotCapacityInfo.maxCap} Filled ({slotCapacityInfo.remaining} Left)
           </div>
-          <nav className="flex bg-zinc-900 p-1 rounded-xl border border-zinc-800 text-xs font-bold">
-            <button onClick={() => setActiveTab('member')} className={`px-3.5 py-2 rounded-lg ${activeTab === 'member' ? 'bg-red-600 text-white' : 'text-zinc-400'}`}>Member Booking</button>
-            <button onClick={() => setActiveTab('staff')} className={`px-3.5 py-2 rounded-lg ${activeTab === 'staff' ? 'bg-amber-500 text-black' : 'text-zinc-400'}`}>Staff Front-Desk</button>
-            <button onClick={() => setActiveTab('admin')} className={`px-3.5 py-2 rounded-lg ${activeTab === 'admin' ? 'bg-zinc-100 text-black' : 'text-zinc-400'}`}>Admin</button>
-          </nav>
+          
         </div>
       </header>
       <main className="max-w-6xl mx-auto px-4 py-6">
@@ -371,4 +367,5 @@ export default function CampOverthrowApp() {
     </div>
   );
 }
+
 
