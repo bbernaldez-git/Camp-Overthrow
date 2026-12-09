@@ -1,4 +1,4 @@
-import { NextRequest, NextResponse } from 'next/server';
+﻿import { NextRequest, NextResponse } from 'next/server';
 import { sheets, SHEET_ID } from '@/lib/googleSheets';
 
 export async function GET() {
@@ -110,6 +110,7 @@ export async function POST(req: NextRequest) {
     });
   } catch (error) {
     console.error('POST Booking Error:', error);
-    return NextResponse.json({ error: 'Failed to save booking to Google Sheets' }, { status: 500 });
+    return NextResponse.json({ error: 'Google Sheets Error: ' + (error?.message || 'Check Sheet ID, Bookings tab, or Service Account Editor access') }, { status: 500 });
   }
 }
+

@@ -1,11 +1,8 @@
 ﻿import { google } from 'googleapis';
 
-function formatPrivateKey(rawKey?: string): string {
-  if (!rawKey) return '';
-  return rawKey
-    .trim()
-    .replace(/^["']|["']$/g, '') // remove wrapping quotes if pasted from .env.local
-    .replace(/\\n/g, '\n');       // convert literal \n into real line breaks
+function formatPrivateKey(raw?: string): string {
+  if (!raw) return '';
+  return raw.trim().replace(/^["']|["']$/g, '').replace(/\\n/g, '\n');
 }
 
 const auth = new google.auth.GoogleAuth({
@@ -17,4 +14,4 @@ const auth = new google.auth.GoogleAuth({
 });
 
 export const sheets = google.sheets({ version: 'v4', auth });
-export const SHEET_ID = process.env.GOOGLE_SHEET_ID!.trim();
+export const SHEET_ID = (process.env.GOOGLE_SHEET_ID || '').trim();
