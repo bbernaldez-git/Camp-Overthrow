@@ -88,7 +88,7 @@ export default function CampOverthrowApp() {
       const formData = new FormData();
       formData.append('file', file);
       formData.append('upload_preset', preset);
-      const res = await fetch(`https://cloudinary.com${cloudName}/image/upload`, { method: 'POST', body: formData });
+      const res = await fetch("https://cloudinary.com" + cloudName + "/image/upload", { method: "POST", body: formData });
       const data = await res.json();
       if (data.secure_url) setReceiptUrl(data.secure_url);
       else alert('Cloudinary Error: ' + (data.error?.message || 'Check Unsigned Preset'));
@@ -367,5 +367,6 @@ export default function CampOverthrowApp() {
     </div>
   );
 }
+
 
 
