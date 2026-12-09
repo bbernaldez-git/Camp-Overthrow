@@ -24,10 +24,7 @@ export async function GET() {
       checkedInAt: row[12] || '',
     }));
     return NextResponse.json({ bookings });
-  } catch (error) {
-    console.error('GET Bookings Error:', error);
-    return NextResponse.json({ error: 'Failed to load bookings' }, { status: 500 });
-  }
+  } catch (err: any) { console.error("POST Booking Error:", err); return NextResponse.json({ error: err?.response?.data?.error?.message || err?.message || String(err) }, { status: 500 }); }
 }
 
 export async function POST(req: NextRequest) {
@@ -108,9 +105,7 @@ export async function POST(req: NextRequest) {
         checkedInAt,
       },
     });
-  } catch (error) {
-    console.error('POST Booking Error:', error);
-    return NextResponse.json({ error: 'Google Sheets Error: ' + (error?.message || 'Check Sheet ID, Bookings tab, or Service Account Editor access') }, { status: 500 });
-  }
+  } catch (err: any) { console.error("POST Booking Error:", err); return NextResponse.json({ error: err?.response?.data?.error?.message || err?.message || String(err) }, { status: 500 }); }
 }
+
 
