@@ -171,13 +171,13 @@ export default function CampOverthrowApp() {
                 </div>
                 <p className="text-xs text-zinc-400">Tap a discipline card below to select your program ({selectedDiscipline} selected)</p>
               </div>
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
                 {DISCIPLINES.map((item) => {
                   const active = selectedDiscipline === item.name;
                   return (
                     <button key={item.id} type="button" onClick={() => setSelectedDiscipline(item.name)} className={`group text-left rounded-2xl overflow-hidden border transition flex flex-col justify-between ${active ? 'border-amber-500 ring-2 ring-amber-500/50 bg-zinc-900' : 'border-zinc-800 bg-zinc-900/60 hover:border-zinc-600'}`}>
                       <div>
-                        <div className="relative h-44 w-full overflow-hidden bg-zinc-950">
+                        <div className="relative h-32 sm:h-44 w-full overflow-hidden bg-zinc-950">
                           <img src={item.image} alt={item.name} className="h-full w-full object-cover object-center group-hover:scale-105 transition duration-300" />
                           <span className="absolute top-2.5 left-2.5 bg-zinc-950/85 backdrop-blur border border-zinc-700 text-[10px] font-extrabold text-amber-400 px-2.5 py-1 rounded-full">{item.tag}</span>
                         </div>
@@ -371,3 +371,4 @@ export default function CampOverthrowApp() {
     </div>
   );
 }
+
