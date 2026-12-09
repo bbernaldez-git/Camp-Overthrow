@@ -342,25 +342,32 @@ export default function CampOverthrowApp() {
                 <input type="password" required placeholder="Admin PIN (default: 9999)" value={pinInput} onChange={(e) => setPinInput(e.target.value)} className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2 text-sm text-white" />
                 <input type="text" placeholder="Days" value={newClass.day} onChange={(e) => setNewClass({ ...newClass, day: e.target.value })} className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2 text-sm text-white" />
                 <input type="text" placeholder="Time" value={newClass.time} onChange={(e) => setNewClass({ ...newClass, time: e.target.value })} className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2 text-sm text-white" />
-                <input type="text" placeholder="Discipline" value={newClass.discipline} onChange={(e) => setNewClass({ ...newClass, discipline: e.target.value })} className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2 text-sm text-white" />
-<input type="text" placeholder="Coach" value={newClass.coach} onChange={(e) => setNewClass({ ...newClass, coach: e.target.value })} className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2 text-sm text-white" />
-<input type="number" placeholder="Capacity" value={newClass.capacity} onChange={(e) => setNewClass({ ...newClass, capacity: Number(e.target.value) })} className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2 text-sm text-white" />
-Save Class to Google Sheets
-
-
-Active Gym Timetable
-{classes.map((c, idx) => (
-
-{c.discipline}
-{c.day} • {c.time} • Coach: {c.coach}
-Max {c.capacity}
-
-))}
-
-
-
-)}
-
-
-);
+                <input type="text" placeholder="Coach" value={newClass.coach} onChange={(e) => setNewClass({ ...newClass, coach: e.target.value })} className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2 text-sm text-white" />
+                <input type="number" placeholder="Capacity" value={newClass.capacity} onChange={(e) => setNewClass({ ...newClass, capacity: Number(e.target.value) })} className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2 text-sm text-white" />
+                <button type="submit" className="w-full py-2.5 rounded-xl bg-red-600 text-white font-bold text-sm">Save Class to Google Sheets</button>
+              </form>
+              {React.createElement(
+                'div',
+                { className: 'lg:col-span-7 bg-zinc-900 border border-zinc-800 rounded-2xl p-5 space-y-2.5' },
+                React.createElement('h3', { className: 'font-black text-white uppercase text-sm mb-2' }, 'Active Gym Timetable'),
+                classes.map((c, idx) =>
+                  React.createElement(
+                    'div',
+                    { key: idx, className: 'flex items-center justify-between bg-zinc-950 border border-zinc-800 rounded-xl p-3.5 text-xs' },
+                    React.createElement(
+                      'div',
+                      null,
+                      React.createElement('p', { className: 'font-bold text-white text-sm' }, c.discipline),
+                      React.createElement('p', { className: 'text-zinc-400' }, `${c.day} • ${c.time} • Coach: ${c.coach}`)
+                    ),
+                    React.createElement('span', { className: 'bg-zinc-800 text-amber-400 font-bold px-2.5 py-1 rounded-lg' }, `Max ${c.capacity}`)
+                  )
+                )
+              )}
+            </div>
+          </div>
+        )}
+      </main>
+    </div>
+  );
 }
