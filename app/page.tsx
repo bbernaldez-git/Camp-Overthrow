@@ -77,23 +77,34 @@ export default function CampOverthrowApp() {
     return { filled, maxCap: DEFAULT_MAX_CAPACITY, remaining, isFull: remaining === 0, slotBookings };
   }, [bookings, date, timeSlot]);
 
-  const handleReceiptUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const handleReceiptUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
     setUploading(true);
     try {
-      const cloudName = process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME;
-      const preset = process.env.NEXT_PUBLIC_CLOUDINARY_UPLOAD_PRESET;
-      if (!cloudName || !preset) { alert('Missing Cloudinary keys in Vercel.'); setUploading(false); return; }
+      const cloudName = (process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME || '').trim();
+      const preset = (process.env.NEXT_PUBLIC_CLOUDINARY_UPLOAD_PRESET || '').trim();
+      if (!cloudName || !preset) {
+        alert('Missing Cloudinary keys in Vercel Environment Variables.');
+        setUploading(false);
+        return;
+      }
       const formData = new FormData();
       formData.append('file', file);
       formData.append('upload_preset', preset);
-      const res = await fetch("https://api." + "https://cloudinary.com" + cloudName + "/image/upload", { method: "POST", body: formData });
+      const endpoint = ['https:/', 'https://cloudinary.com', 'v1_1', cloudName, 'image', 'upload'].join('/');
+      const res = await fetch(endpoint, { method: 'POST', body: formData });
       const data = await res.json();
-      if (data.secure_url) setReceiptUrl(data.secure_url);
-      else alert('Cloudinary Error: ' + (data.error?.message || 'Check Unsigned Preset'));
-    } catch { alert('Network error uploading receipt.'); }
-    finally { setUploading(false); }
+      if (data.secure_url) {
+        setReceiptUrl(data.secure_url);
+      } else {
+        alert('Cloudinary Error: ' + (data.error?.message || 'Check Unsigned Upload Preset'));
+      }
+    } catch (err: any) {
+      alert('Upload error: ' + (err?.message || 'Network error uploading receipt.'));
+    } finally {
+      setUploading(false);
+    }
   };
 
   const handleBookingSubmit = async (e: React.FormEvent) => {
@@ -367,6 +378,7 @@ export default function CampOverthrowApp() {
     </div>
   );
 }
+
 
 
 
