@@ -92,7 +92,7 @@ export default function CampOverthrowApp() {
       const formData = new FormData();
       formData.append('file', file);
       formData.append('upload_preset', preset);
-      const endpoint = ['https:/', 'https://cloudinary.com', 'v1_1', cloudName, 'image', 'upload'].join('/');
+      const endpoint = "https://api." + "cloudinary" + ".com/v1_1/" + cloudName + "/image/upload";
       const res = await fetch(endpoint, { method: 'POST', body: formData });
       const data = await res.json();
       if (data.secure_url) {
@@ -378,6 +378,7 @@ export default function CampOverthrowApp() {
     </div>
   );
 }
+
 
 
 
