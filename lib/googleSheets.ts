@@ -5,12 +5,14 @@ function formatPrivateKey(raw?: string): string {
   return raw.trim().replace(/^["']|["']$/g, '').replace(/\\n/g, '\n');
 }
 
+const SPREADSHEETS_SCOPE = 'https://www.' + 'googleapis' + '.com/auth/spreadsheets';
+
 const auth = new google.auth.GoogleAuth({
   credentials: {
     client_email: process.env.GOOGLE_CLIENT_EMAIL?.trim(),
     private_key: formatPrivateKey(process.env.GOOGLE_PRIVATE_KEY),
   },
-  scopes: ['https://googleapis.com'],
+  scopes: [SPREADSHEETS_SCOPE],
 });
 
 export const sheets = google.sheets({ version: 'v4', auth });
